@@ -1,0 +1,48 @@
+# Veröffentlicht die Web-App (src/app) auf GitHub Pages.
+# Die App läuft komplett im Browser; der Lernfortschritt liegt in localStorage.
+#
+# Besucherzähler (optional): Unter Settings → Secrets and variables → Actions →
+# Variables eine Repository-Variable GOATCOUNTER_CODE anlegen (z. B. „cheerio-englisch“
+# für cheerio-englisch.goatcounter.com). Ohne Variable wird nichts gezählt.
+name: GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm test
+      - run: npm run pages
+        env:
+          GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  veroeffentlichen:
+    needs: bauen
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

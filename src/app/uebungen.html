@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Übungen – Cheerio!</title>
+  <link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#012169">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Cheerio!">
+  <script src="pwa.js" defer></script>
+</head>
+<body>
+  <nav class="navi" aria-label="Seiten">
+    <a href="./">Karten üben</a>
+    <a href="woerter.html">Wortlisten</a>
+    <a href="uebungen.html" aria-current="page">Übungen</a>
+    <a href="statistik.html">Statistik</a>
+  </nav>
+
+  <header class="kopf">
+    <h1 class="titel-klein">Übungen<span class="punkt">.</span></h1>
+    <p class="unterzeile">
+      Alle Wörter zu deinem Thema und Niveau – oder Verbformen bilden.<br>
+      <small>(Fehler sind erlaubt. Sogar erwünscht. Sorry ist das wichtigste Wort Großbritanniens.)</small>
+    </p>
+    <!-- Der Wachsoldat (auf allen Seiten): Eigentlich darf er sich nicht bewegen … -->
+    <div class="maskottchen" lang="en" title="Pssst! Eigentlich darf er sich nicht bewegen.">
+      <p class="maskottchen-text">Keep calm and wiggle on!</p>
+      <span class="leer-emoji" aria-hidden="true">💂</span>
+    </div>
+  </header>
+
+  <main>
+    <form id="formular" class="formular">
+      <fieldset>
+        <legend><span class="nr">1</span> Wie gut bist du?</legend>
+        <div id="niveaus" class="chips"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="nr">2</span> Welches Thema?</legend>
+        <div id="themen" class="chips"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="nr">3</span> Welche Übung?</legend>
+        <div id="arten" class="chips"></div>
+      </fieldset>
+
+      <button type="submit" id="knopf" class="los">Let's go! <span aria-hidden="true">→</span></button>
+    </form>
+
+    <!-- Lade- und Fehlermeldungen -->
+    <p id="meldung" class="meldung" role="status" aria-live="polite"></p>
+
+    <!-- Fortschritt der Runde -->
+    <div id="fortschritt" class="fortschritt" hidden>
+      <div class="balken"><div id="balken-fuellung" class="fuellung"></div></div>
+      <p id="fortschritt-text"></p>
+    </div>
+
+    <!-- Hier baut uebungen.js die aktuelle Frage bzw. das Ergebnis -->
+    <section id="aufgabe" class="aufgabe" aria-live="polite" hidden></section>
+  </main>
+
+  <footer class="fuss">
+    Made with ❤️ and far too much tea <span class="nur-tastatur">· Tipp: <kbd>Enter</kbd> prüft die Antwort und geht weiter</span><br>
+    <a href="impressum.html">Impressum</a>
+  </footer>
+
+  <script type="module" src="uebungen.js"></script>
+</body>
+</html>

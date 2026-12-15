@@ -1,0 +1,25 @@
+{
+  "name": "english-learning-app",
+  "version": "1.0.0",
+  "description": "Web-App zum Englisch-Lernen (läuft komplett im Browser, veröffentlicht über GitHub Pages).",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "start": "node scripts/entwicklung.js",
+    "test": "node --test",
+    "pages": "node scripts/pages-bauen.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/carlplagens/english-learning-app.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/carlplagens/english-learning-app/issues"
+  },
+  "homepage": "https://github.com/carlplagens/english-learning-app#readme"
+}

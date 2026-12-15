@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Wortlisten – Cheerio!</title>
+  <link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#012169">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Cheerio!">
+  <script src="pwa.js" defer></script>
+</head>
+<body>
+  <nav class="navi" aria-label="Seiten">
+    <a href="./">Karten üben</a>
+    <a href="woerter.html" aria-current="page">Wortlisten</a>
+    <a href="uebungen.html">Übungen</a>
+    <a href="statistik.html">Statistik</a>
+  </nav>
+
+  <header class="kopf">
+    <h1 class="titel-klein">Wortlisten<span class="punkt">.</span></h1>
+    <p class="unterzeile">
+      <span id="gesamt">Alle</span> Wörter in 10 Wortarten: die aus deinen Karten plus die wichtigsten Grundwörter.<br>
+      <small>(Ohne „sorry“ überlebst du in England keine zehn Minuten.)</small>
+    </p>
+    <!-- Der Wachsoldat (auf allen Seiten): Eigentlich darf er sich nicht bewegen … -->
+    <div class="maskottchen" lang="en" title="Pssst! Eigentlich darf er sich nicht bewegen.">
+      <p class="maskottchen-text">Keep calm and wiggle on!</p>
+      <span class="leer-emoji" aria-hidden="true">💂</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Suchen und Deutsch verdecken -->
+    <div class="formular werkzeuge">
+      <label class="suchfeld">
+        <span>Suchen</span>
+        <input id="suche" type="search" placeholder="englisch oder deutsch" autocomplete="off">
+      </label>
+      <label class="schalter">
+        <input id="nur-app" type="checkbox">
+        <span>Nur Wörter aus den Karten</span>
+      </label>
+      <button type="button" id="verdecken" class="los" aria-pressed="false">Deutsch verdecken</button>
+    </div>
+
+    <!-- Die Listen (eine pro Wortart) baut woerter.js -->
+    <div id="listen" class="listen"></div>
+
+    <p class="merk">
+      Englische Nomen haben kein Geschlecht: Es heißt immer <strong>the</strong> (der, die, das).
+      Adjektive ändern sich nie: a big dog, a big house, big dogs.<br>
+      Blaue Etiketten zeigen Thema und Niveau, wenn das Wort auch in den Karten vorkommt.
+      „went, gone“ heißt: unregelmäßiges Verb (go – went – gone). „unzählbar“: kein Plural, kein „a“.<br>
+      🔊 liest das Wort und einen Beispielsatz vor.
+      Aufklappen: „Plural ▾“ bei Nomen, „Formen ▾“ (Zeiten) bei Verben, „Steigern ▾“ bei Adjektiven (mit Adverb).
+    </p>
+  </main>
+
+  <footer class="fuss">
+    Made with ❤️ and far too much tea · Tipp: verdeck das Deutsche und tipp auf ein Feld, um die Lösung zu sehen<br>
+    <a href="impressum.html">Impressum</a>
+  </footer>
+
+  <script type="module" src="woerter.js"></script>
+</body>
+</html>

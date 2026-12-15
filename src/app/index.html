@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Cheerio! – Englisch, aber lustig</title>
+  <link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#012169">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Cheerio!">
+  <script src="pwa.js" defer></script>
+  <!-- Ab dem zweiten Besuch: kleiner Kopf, damit die Karten schneller sichtbar sind (vor dem Zeichnen setzen) -->
+  <script>try { if (localStorage.getItem("cheerio-besucht")) document.documentElement.classList.add("kompakt"); } catch {}</script>
+</head>
+<body>
+  <nav class="navi" aria-label="Seiten">
+    <a href="./" aria-current="page">Karten üben</a>
+    <a href="woerter.html">Wortlisten</a>
+    <a href="uebungen.html">Übungen</a>
+    <a href="statistik.html">Statistik</a>
+  </nav>
+
+  <header class="kopf">
+    <p class="status ok">Dein Fortschritt bleibt auf diesem Gerät</p>
+    <!-- Erscheint nur, wenn die App installierbar und noch nicht installiert ist (pwa.js) -->
+    <button type="button" id="installieren" class="los klein installieren" hidden>📲 App installieren</button>
+    <h1>
+      <span class="umgedreht">C</span>heerio<span class="punkt">!</span>
+    </h1>
+    <p class="unterzeile">
+      Englisch lernen, ohne dass es wehtut.<br>
+      <small>(Nur ein bisschen. Beim „th“.)</small>
+    </p>
+    <!-- Der Wachsoldat (auf allen Seiten): Eigentlich darf er sich nicht bewegen … -->
+    <div class="maskottchen" lang="en" title="Pssst! Eigentlich darf er sich nicht bewegen.">
+      <p class="maskottchen-text">Keep calm and wiggle on!</p>
+      <span class="leer-emoji" aria-hidden="true">💂</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Lernbereich -->
+    <div id="lernbereich">
+      <div class="begruessung">
+        <p>
+          Hello, love! 👋
+          <small>
+            <button type="button" id="niveau-zeigen" class="textknopf" aria-expanded="false" aria-controls="niveau-feld" title="Niveau ändern">Niveau <span id="begruessung-niveau"></span> ✎</button>
+            · <span id="begruessung-woerter"></span> Wörter gesammelt<span id="begruessung-serie"></span>
+          </small>
+        </p>
+      </div>
+
+      <!-- Heute: Tagesziel und fällige Wörter -->
+      <section class="heute" aria-label="Heute">
+        <div class="heute-ziel">
+          <p><strong>🎯 Tagesziel:</strong> <span id="ziel-text"></span></p>
+          <div class="balken"><div id="ziel-balken" class="fuellung"></div></div>
+        </div>
+        <div class="heute-faellig">
+          <p id="faellig-text"></p>
+          <button type="button" id="faellig-start" class="los klein" hidden>📅 Jetzt wiederholen</button>
+        </div>
+        <p id="sicherung-hinweis" class="sicherung-hinweis" hidden>
+          💾 Dein Fortschritt liegt nur in diesem Browser. <a href="statistik.html#sicherung">Zeit für eine Sicherung!</a>
+        </p>
+      </section>
+
+      <form id="formular" class="formular">
+        <fieldset id="niveau-feld" hidden>
+          <legend>Wie gut bist du?</legend>
+          <div id="niveau-wahl" class="chips"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="nr">1</span> Worüber willst du reden?</legend>
+          <div id="themen" class="chips"></div>
+        </fieldset>
+
+        <div class="start-knoepfe">
+          <button type="submit" id="knopf" class="los">Let's go! <span aria-hidden="true">→</span></button>
+          <button type="button" id="test-start" class="los zweit">📝 Test starten</button>
+        </div>
+      </form>
+
+      <!-- Seltener gebraucht: eingeklappt -->
+      <details class="einstellungen">
+        <summary>⚙️ Einstellungen</summary>
+        <label class="tempo">
+          <span>🐢 Sprechtempo</span>
+          <input id="tempo" type="range" min="0.5" max="1.2" step="0.05" value="0.85">
+          <span aria-hidden="true">🐇</span>
+          <output id="tempo-wert" for="tempo">0,85×</output>
+        </label>
+        <fieldset>
+          <legend>Karten pro Runde</legend>
+          <div id="anzahl-wahl" class="chips"></div>
+        </fieldset>
+        <label class="zahl-feld">
+          <span>🎯 Tagesziel</span>
+          <input id="tagesziel" type="number" min="1" max="200" step="1" inputmode="numeric">
+          <span>Übungen pro Tag</span>
+        </label>
+      </details>
+    </div>
+
+    <!-- Lade- und Fehlermeldungen -->
+    <p id="meldung" class="meldung" role="status" aria-live="polite"></p>
+
+    <!-- Vokabeltest (Leitner-Boxen): eine Frage nach der anderen -->
+    <section id="test" class="aufgabe test" hidden aria-labelledby="test-stand">
+      <div id="test-frage">
+        <p class="test-kopf"><strong id="test-stand">Frage 1 von 8</strong> · <span id="test-thema"></span></p>
+        <div class="balken"><div id="test-balken" class="fuellung"></div></div>
+        <p id="test-aufgabe" class="frage-hinweis"></p>
+        <p class="frage-wort">
+          <span id="test-wort"></span>
+          <button type="button" id="test-vorlesen" class="test-vorlesen" aria-label="Wort vorlesen" title="Vorlesen">🔊</button>
+        </p>
+        <form id="test-formular" class="eingabe">
+          <input id="test-antwort" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" aria-label="Deine Antwort" required>
+          <button type="submit" id="test-pruefen" class="los klein">Prüfen</button>
+        </form>
+        <div id="test-rueckmeldung" class="rueckmeldung" role="status" hidden>
+          <strong id="test-urteil"></strong>
+          <p id="test-hinweis"></p>
+          <p id="test-box" class="rueck-beispiel"></p>
+          <div class="ergebnis-knoepfe">
+            <button type="button" id="test-weiter" class="los klein">Weiter <span aria-hidden="true">→</span></button>
+            <button type="button" id="test-korrektur" class="los klein zweit" hidden>🙋 Ich hatte recht</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="test-ende" hidden>
+        <p class="leer-emoji" aria-hidden="true">🏁</p>
+        <h2 id="test-ergebnis" class="ergebnis-titel"></h2>
+        <p id="test-zusatz" class="frage-tipp"></p>
+        <div class="ergebnis-knoepfe">
+          <button type="button" id="test-wiederholen" class="los">Test wiederholen</button>
+          <button type="button" id="test-zurueck" class="los zweit">Zurück zu den Karten</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="lernkarten" hidden>
+      <!-- Fortschritt: wie viele Karten gewusst? -->
+      <div id="fortschritt" class="fortschritt" hidden>
+        <div class="balken"><div id="balken-fuellung" class="fuellung"></div></div>
+        <p id="fortschritt-text"></p>
+      </div>
+
+      <ul id="karten" class="karten"></ul>
+
+      <div id="mehr-bereich" class="mehr-karten" hidden>
+        <button type="button" id="mehr" class="los klein zweit">➕ Mehr Karten</button>
+      </div>
+
+      <p id="leer" class="leer">
+        <span class="leer-emoji" aria-hidden="true">🫖</span>
+        Hier ist es noch so leer wie ein Pub am Sonntagmorgen.<br>
+        Wähl oben ein Thema und drück auf <strong>Let's go!</strong>
+      </p>
+    </div>
+  </main>
+
+  <footer class="fuss">
+    Made with ❤️ and far too much tea
+    <span class="nur-tastatur">· Tasten: <kbd>Leertaste</kbd> umdrehen · <kbd>→</kbd> gewusst · <kbd>←</kbd> nochmal</span>
+    <span class="nur-touch">· Karte nach rechts wischen = gewusst, nach links = nochmal</span><br>
+    <a href="impressum.html">Impressum</a>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
